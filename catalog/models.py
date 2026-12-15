@@ -9,8 +9,7 @@ class Author(models.Model):
 
 class Book(models.Model):
     title = models.CharField(max_length=200)
-    author = models.CharField(max_length=120)
-    author_new = models.ForeignKey(Author, on_delete=models.PROTECT, related_name='books', null=True)
+    author = models.ForeignKey(Author, on_delete=models.PROTECT, related_name='books', null=True)
     price = models.DecimalField(max_digits=8, decimal_places=2)
     stock = models.PositiveBigIntegerField(default=0)
     is_available = models.BooleanField(default=True)
