@@ -16,3 +16,13 @@ class Book(models.Model):
 
     def __str__(self) -> str:
         return self.title
+
+    def reduce_stock(self, quantity: int) -> None:
+        if quantity <= 0:
+            raise ValueError('Quantity to reduce must be positive.')
+        if quantity > self.stock:
+            raise ValueError('Not enough stock.')    
+
+        self.stock -= quantity
+        self.save(update_fields=['stock'])
+        
